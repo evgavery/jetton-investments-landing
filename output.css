@@ -45,6 +45,8 @@
     --radius-3xl: 1.5rem;
     --radius-4xl: 2rem;
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --animate-spin: spin 1s linear infinite;
+    --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     --blur-sm: 8px;
     --blur-lg: 16px;
     --blur-xl: 24px;
@@ -316,6 +318,9 @@
   .h-full {
     height: 100%;
   }
+  .w-1\/2 {
+    width: calc(1 / 2 * 100%);
+  }
   .w-3 {
     width: calc(var(--spacing) * 3);
   }
@@ -324,6 +329,9 @@
   }
   .w-4 {
     width: calc(var(--spacing) * 4);
+  }
+  .w-4\/5 {
+    width: calc(4 / 5 * 100%);
   }
   .w-5 {
     width: calc(var(--spacing) * 5);
@@ -777,6 +785,21 @@
   .lg\:h-38 {
     @media (width >= 64rem) {
       height: calc(var(--spacing) * 38);
+    }
+  }
+  .lg\:w-1\/2 {
+    @media (width >= 64rem) {
+      width: calc(1 / 2 * 100%);
+    }
+  }
+  .lg\:w-1\/3 {
+    @media (width >= 64rem) {
+      width: calc(1 / 3 * 100%);
+    }
+  }
+  .lg\:w-2\/5 {
+    @media (width >= 64rem) {
+      width: calc(2 / 5 * 100%);
     }
   }
   .lg\:w-3\/5 {
@@ -1484,6 +1507,154 @@
       background-color: var(--color-foreground-muted);
     }
   }
+  .roadmap-year.done .roadmap-year-heading {
+    gap: calc(var(--spacing) * 3);
+    &::before {
+      content: var(--tw-content);
+      background-color: var(--color-accent);
+    }
+  }
+  .roadmap-year-status {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 1);
+    border-radius: calc(infinity * 1px);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--color-border-accent);
+    background-color: color-mix(in srgb, #1785E5 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-accent) 15%, transparent);
+    }
+    padding-block: calc(var(--spacing) * 1);
+    padding-right: calc(var(--spacing) * 3);
+    padding-left: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-accent);
+    @media (width >= 64rem) {
+      font-size: var(--text-base);
+      line-height: var(--tw-leading, var(--text-base--line-height));
+    }
+  }
+  .roadmap-year-status img {
+    height: auto;
+    width: calc(var(--spacing) * 4);
+    @media (width >= 64rem) {
+      width: calc(var(--spacing) * 5);
+    }
+  }
+  .roadmap-year.done::after {
+    background-color: transparent;
+    --tw-gradient-position: to bottom;
+    @supports (background-image: linear-gradient(in lab, red, red)) {
+      --tw-gradient-position: to bottom in oklab;
+    }
+    background-image: linear-gradient(var(--tw-gradient-stops));
+    --tw-gradient-from: color-mix(in oklab, var(--color-accent) 40%, transparent);
+    --tw-gradient-from-position: 80%;
+    --tw-gradient-to: var(--color-foreground-muted);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .roadmap-year.loading .roadmap-year-heading {
+    gap: calc(var(--spacing) * 3);
+    &::before {
+      content: var(--tw-content);
+      animation: var(--animate-pulse);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      &::before {
+        content: var(--tw-content);
+        animation: none;
+      }
+    }
+  }
+  .roadmap-year.loading .roadmap-year-status {
+    gap: calc(var(--spacing) * 2);
+    border-color: var(--color-card-foreground);
+    background-color: var(--color-secondary);
+    color: var(--color-foreground-muted);
+  }
+  .roadmap-spinner {
+    height: calc(var(--spacing) * 3);
+    width: calc(var(--spacing) * 3);
+    animation: var(--animate-spin);
+    border-radius: calc(infinity * 1px);
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+    border-color: color-mix(in srgb, #9C9EA4 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-foreground-muted) 30%, transparent);
+    }
+    border-top-color: var(--color-accent);
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+    @media (width >= 64rem) {
+      height: calc(var(--spacing) * 4);
+    }
+    @media (width >= 64rem) {
+      width: calc(var(--spacing) * 4);
+    }
+  }
+  .roadmap-skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--color-card-foreground);
+    background-color: var(--color-secondary);
+    padding: calc(var(--spacing) * 4);
+    @media (width >= 80rem) {
+      padding: calc(var(--spacing) * 6);
+    }
+  }
+  .roadmap-skeleton span {
+    display: block;
+    height: calc(var(--spacing) * 7);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-card-foreground);
+    @media (width >= 64rem) {
+      height: calc(var(--spacing) * 9);
+    }
+  }
+  .roadmap-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--spacing) * 0);
+    --tw-translate-x: -100%;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+    --tw-gradient-position: to right;
+    @supports (background-image: linear-gradient(in lab, red, red)) {
+      --tw-gradient-position: to right in oklab;
+    }
+    background-image: linear-gradient(var(--tw-gradient-stops));
+    --tw-gradient-from: transparent;
+    --tw-gradient-via: color-mix(in oklab, var(--color-accent) 20%, transparent);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+    --tw-gradient-to: transparent;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+    animation: roadmap-shimmer 2.4s ease-in-out infinite;
+  }
+  .roadmap-skeleton:nth-child(2) {
+    opacity: 70%;
+  }
+  .roadmap-skeleton:nth-child(2)::after {
+    animation-delay: .2s;
+  }
+  .roadmap-skeleton:nth-child(3) {
+    opacity: 40%;
+  }
+  .roadmap-skeleton:nth-child(3)::after {
+    animation-delay: .4s;
+  }
   .roadmap-icon, .roadmap-item.in-progress .roadmap-progress-icon {
     visibility: visible;
     width: calc(var(--spacing) * 5);
@@ -1650,6 +1821,11 @@
     @media (width >= 48rem) {
       text-align: right;
     }
+  }
+}
+@keyframes roadmap-shimmer {
+  to {
+    translate: 100% 0;
   }
 }
 @property --tw-translate-x {
@@ -1978,6 +2154,16 @@
   syntax: "*";
   initial-value: "";
   inherits: false;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
 }
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {

@@ -166,7 +166,7 @@
                         <p class="font-medium text-xl">Jetton</p>
                         <div class="flex items-center gap-2 bg-card-foreground rounded-full pl-2 pr-4 py-1 shrink-0">
                             <img src="./assets/JettonToken.svg" alt="" width="25" height="25" loading="lazy" decoding="async">
-                            <p class="text-sm font-medium">1 JetTon = $0.016</p>
+                            <p class="text-sm font-medium">1 JetTon = $0.0093</p>
                         </div>
                     </li>
                     <li class="flex flex-col gap-2 bg-card rounded-xl p-4 relative">
@@ -726,8 +726,14 @@
         <div class="section-container gap-4 lg:gap-12">
             <h2>Our Roadmap</h2>
             <div class="flex flex-col gap-9">
-                <div class="roadmap-year">
-                    <p class="roadmap-year-heading">2026</p>
+                <div class="roadmap-year done">
+                    <div class="roadmap-year-heading">
+                        <p>2026</p>
+                        <p class="roadmap-year-status">
+                            <img src="./assets/DoneIconBlue.png" alt="" width="32" height="32" loading="lazy" decoding="async">
+                            Completed
+                        </p>
+                    </div>
                     <div class="roadmap-items">
                         <div class="roadmap-item">
                             <img src="./assets/DoneIconBlue.png" alt="Done" width="32" height="32" loading="lazy" decoding="async" class="roadmap-icon">
@@ -752,6 +758,20 @@
                         <div class="roadmap-item in-progress">
                             <p>$JETTON token on SOL</p>
                         </div>
+                    </div>
+                </div>
+                <div class="roadmap-year loading">
+                    <div class="roadmap-year-heading">
+                        <p>2027</p>
+                        <p class="roadmap-year-status">
+                            <span class="roadmap-spinner" aria-hidden="true"></span>
+                            Loading…
+                        </p>
+                    </div>
+                    <div class="roadmap-items" aria-hidden="true">
+                        <div class="roadmap-skeleton"><span class="w-3/5 lg:w-2/5"></span></div>
+                        <div class="roadmap-skeleton"><span class="w-4/5 lg:w-1/2"></span></div>
+                        <div class="roadmap-skeleton"><span class="w-1/2 lg:w-1/3"></span></div>
                     </div>
                 </div>
             </div>

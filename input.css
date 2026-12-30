@@ -329,6 +329,65 @@
         @apply before:bg-foreground-muted;
     }
 
+    .roadmap-year.done .roadmap-year-heading {
+        @apply gap-3 before:bg-accent;
+    }
+
+    .roadmap-year-status {
+        @apply flex items-center gap-1 border border-border-accent bg-accent/15 rounded-full pl-2 pr-3 py-1 text-accent text-sm lg:text-base font-medium;
+    }
+
+    .roadmap-year-status img {
+        @apply w-4 lg:w-5 h-auto;
+    }
+
+    .roadmap-year.done::after {
+        @apply bg-transparent bg-linear-to-b from-accent/40 from-80% to-foreground-muted;
+    }
+
+    .roadmap-year.loading .roadmap-year-heading {
+        @apply gap-3 before:animate-pulse motion-reduce:before:animate-none;
+    }
+
+    .roadmap-year.loading .roadmap-year-status {
+        @apply gap-2 bg-secondary border-card-foreground text-foreground-muted;
+    }
+
+    .roadmap-spinner {
+        @apply w-3 h-3 lg:w-4 lg:h-4 rounded-full border-2 border-foreground-muted/30 border-t-accent animate-spin motion-reduce:animate-none;
+    }
+
+    .roadmap-skeleton {
+        @apply relative overflow-hidden border border-card-foreground bg-secondary p-4 xl:p-6 rounded-2xl;
+    }
+
+    .roadmap-skeleton span {
+        @apply block h-7 lg:h-9 rounded-lg bg-card-foreground;
+    }
+
+    /* light sweep across the placeholder cards, one card after another */
+    .roadmap-skeleton::after {
+        content: '';
+        @apply absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-accent/20 to-transparent motion-reduce:hidden;
+        animation: roadmap-shimmer 2.4s ease-in-out infinite;
+    }
+
+    .roadmap-skeleton:nth-child(2) {
+        @apply opacity-70;
+    }
+
+    .roadmap-skeleton:nth-child(2)::after {
+        animation-delay: .2s;
+    }
+
+    .roadmap-skeleton:nth-child(3) {
+        @apply opacity-40;
+    }
+
+    .roadmap-skeleton:nth-child(3)::after {
+        animation-delay: .4s;
+    }
+
     .roadmap-icon,
     .roadmap-item.in-progress .roadmap-progress-icon {
         @apply w-5 xl:w-8 visible;
@@ -380,5 +439,11 @@
 
     footer .copyright-container .all-rights {
         @apply md:text-right;
+    }
+}
+
+@keyframes roadmap-shimmer {
+    to {
+        translate: 100% 0;
     }
 }
