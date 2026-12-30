@@ -334,11 +334,11 @@
     }
 
     .roadmap-year-status {
-        @apply flex items-center gap-1 border border-border-accent bg-accent/15 rounded-full pl-2 pr-3 py-1 text-accent text-sm lg:text-base font-medium;
+        @apply flex items-center gap-1 border border-table-accent/40 bg-table-accent/15 rounded-full pl-2 pr-3 py-1 text-table-accent text-sm lg:text-base font-medium;
     }
 
-    .roadmap-year-status img {
-        @apply w-4 lg:w-5 h-auto;
+    .roadmap-year-status svg {
+        @apply w-4 h-4 lg:w-5 lg:h-5;
     }
 
     .roadmap-year.done::after {
